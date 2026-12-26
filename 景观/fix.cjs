@@ -1,0 +1,5 @@
+const fs=require('fs');let s=fs.readFileSync('world.js','utf8').replace('let seed=', 'const nearSite=(x,z,w)=>[[-83,25],[78,42],[0,-94]].some(([a,b])=>Math.hypot(x-a,z-b)<w+21);let seed=').replace('if(z>0&&','if(nearSite(x,z,w+9)||z>0&&').replace('if(Math.hypot(x,z)','if(nearSite(x,z,w)||Math.hypot(x,z)').replace('if(x>0){box(steel,x,7,z','if(false){box(steel,x,7,z').replace('9,16,19,0,20,0','0,16,26,0,20,0').replace('-83,9,39,-83,7,25','-83,11,50,-83,12,25').replace('78,8,57,78,6,43','78,10,68,78,6,43').replace('ring(\'#da4925\',0,y+.2,0,33,.2);',`ring(0x672236,0,y+.2,0,33,.2);
+for(let i=0;i<350;i++){let x=rnd()*44-22;if(Math.abs(x)>5)put(rock,i%5?0x311a37:'#ff762e',x,y+.36,rnd()*39-19,rnd()*2,.32,2,rnd())}
+for(let d of [-1,1])for(let i=0;i<14;i++){box(ink,d*3.3,y+2,2*i-6,.55,2,.7);box(gold,d*3.3,y+3,2*i-6,.64,.18,.78);box(lit,d*3.3,y+3.13,2*i-6,.42,.18,.48)}
+`).replace('(-worldP.y-9.)','(-mod(worldP.y+50.,110.)+41.)').replace('if(false){box(steel,x,7,z,12,7,11);box(ink,x,6.6,z+5.56,10,6,.16);box(lit,x,10,z+5.6,10,.22,.2)}','');
+fs.writeFileSync('world.js',s)

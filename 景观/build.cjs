@@ -1,0 +1,2 @@
+let js=require('esbuild').buildSync({entryPoints:['world.js'],bundle:true,minify:true,write:false}).outputFiles[0].text;
+require('fs').writeFileSync('../暮峡环城.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>暮峡环城</title><style>body{margin:0;overflow:hidden;background:#292031}</style><script defer></script><body><script>'+js+'</script>');

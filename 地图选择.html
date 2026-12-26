@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width"><title>机战世界 · 战场选择</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061019;color:#cdfaff;font:16px system-ui;display:grid;place-content:center;min-height:100vh}main{width:min(96vw,1200px)}header,footer{display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap}strong{letter-spacing:5px;font-size:22px}small{color:#86b0bf;margin-right:auto}button,label{color:inherit;background:#102834;border:1px solid #376071;padding:8px 14px;cursor:pointer}button:hover,label:hover{border-color:cyan}section{position:relative;aspect-ratio:16/9;background:#092333 center/100% 100% no-repeat;border:1px solid #437c91;container-type:inline-size}svg{width:100%;height:100%;position:absolute}.pin{position:absolute;transform:translate(-50%,-50%);font:bold 1.55cqw system-ui;padding:.4cqw 1cqw;background:#051923ed;border-color:#77e6ff;touch-action:none}.pin:before{content:"";position:absolute;bottom:125%;left:calc(50% - .65cqw);width:1.3cqw;height:1.3cqw;background:currentColor;transform:rotate(45deg);box-shadow:0 0 1cqw currentColor;outline:1px solid;outline-offset:.4cqw}.pin[aria-pressed=true],.pin:hover{color:#ffcf65;border-color:currentColor;box-shadow:0 0 18px #ffb62167}output{color:#ffd16c;font-size:20px;margin-right:auto}.custom svg{display:none}.custom .pin{opacity:0}.custom .pin:is(:hover,:focus,[aria-pressed=true]),.edit .pin{opacity:1}
+</style>
+<main><header><strong>战场选择</strong><small>机战世界　/　战略地图</small><label>载入截图<input hidden type=file accept="image/*"></label><button id=edit>调整位置</button><button id=reset>恢复示意图</button></header>
+<section><svg viewBox="0 0 1200 675"><defs>
+<pattern id=g width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#559dac" opacity=".23"/></pattern>
+<linearGradient id=l x2=".3" y2="1"><stop stop-color="#b5d6da"/><stop offset=".42" stop-color="#45797b"/><stop offset="1" stop-color="#955f42"/></linearGradient>
+<filter id=f><feTurbulence baseFrequency=".018" numOctaves="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="65"/></filter>
+<path id=a d="M60 320L160 138 345 176 455 62 600 102 750 34 1000 139 939 212 1145 292 1045 463 900 450 805 606 610 569 516 642 313 536 165 552 209 434Z"/>
+</defs><g filter="url(#f)" stroke="#99d3ce" fill="url(#l)"><use href="#a"/><g id=r fill="none" opacity=".4"/></g>
+<path d="M510 100Q360 257 525 335T472 618M525 335Q715 465 910 372T1140 360" fill="none" stroke="#123644" stroke-width="9" filter="url(#f)"/>
+<path fill="url(#g)" d="M0 0H1200V675H0Z"/><path d="M220 300L475 170 790 105 987 289 808 481 403 475Z M475 170L606 311 808 481M403 475L606 311 987 289" stroke="#c4ffff" stroke-dasharray="6 8" fill="none" opacity=".75"/>
+<g fill="#8ac3d2" font-size="15" letter-spacing="4"><text x="32" y="44">N ↑</text><text x="1000" y="640">战略区域 / 07</text></g></svg></section>
+<footer><output></output><small>方向键切换 · 回车确认</small><button id=ok>确认选择</button></footer></main>
+<script>
+const map=document.querySelector('section'),out=document.querySelector('output'),names='月神殿 风雪之城 亡灵之都 雷霆殿 狂野之城 时光之城 能源之城'.split(' '),points=[[18,49],[40,30],[66,20],[82,47],[67,75],[34,74],[50,50]]
+for(let i=1;i<27;i++)r.innerHTML+='<use href="#a" transform="translate(600 337) scale('+(1-i*.035)+') translate(-600 -337)"/>'
+let current=6,drag
+const pins=names.map((name,i)=>{let b=document.createElement('button');map.append(b);b.className='pin';b.textContent=name;b.onclick=()=>select(i);b.onpointerdown=e=>{if(map.classList.contains('edit')){drag=b;b.setPointerCapture(e.pointerId)}};b.onlostpointercapture=()=>drag=null;b.onpointermove=e=>{if(drag===b){let m=map.getBoundingClientRect();place(b,100*(e.clientX-m.left)/m.width,100*(e.clientY-m.top)/m.height)}};return b})
+function place(b,x,y){b.style.left=Math.max(6,Math.min(94,x))+'%';b.style.top=Math.max(7,Math.min(96,y))+'%'}
+function select(i){current=i;pins.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));out.value='当前战场　'+names[i]}
+reset.onclick=()=>{map.className='';map.style.cssText='';pins.forEach((b,i)=>place(b,...points[i]));edit.textContent='调整位置';select(6);document.querySelector('input').value=''}
+reset.click()
+edit.onclick=()=>edit.textContent=map.classList.toggle('edit')?'完成调整':'调整位置'
+ok.onclick=()=>out.value='已确认　'+names[current]
+document.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();select((current+(/Right|Down/.test(e.key)?1:6))%7);pins[current].focus()}if(e.key==='Enter'&&(pins.includes(e.target)||e.target===document.body)){e.preventDefault();ok.click()}}
+document.querySelector('input').onchange=e=>{if(!e.target.files.length)return;let img=new Image;img.onload=()=>{map.style.aspectRatio=img.width+'/'+img.height;map.style.backgroundImage='url('+img.src+')';map.className='custom edit';edit.textContent='完成调整'};img.src=URL.createObjectURL(e.target.files[0])}
+</script>

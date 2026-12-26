@@ -1,0 +1,53 @@
+{
+  "source": {
+    "build.cjs": "06608014ccbbde7884c6cc1d2062a2c2226dab9142eb70b1a3e04e661b4e807b",
+    "encode.cjs": "ca2f912fbdef1e9a37316602b526d8ff5a4df023585be94d488e36de484a4d60",
+    "frames.cjs": "e2ae59b8d3373be30d278b080f007330d568d1aeacbb90f4200e943a02103868",
+    "grade.js": "f655b4b3dc88d73164d7841a2d6fe8d7e96eebf0ba8ec0973f1af1bdebd935b6",
+    "mark-test.cjs": "36fd24a8619372d381bbd5b879642d4fea8e9f896ef25d73be29fe72d42d5978",
+    "mark.js": "bcf1a0363bfd3b7abed6a64044283353d347a5c9e0b4404826df158f2f06ceae",
+    "optics.js": "9cbc5b78425b102d26d43f8514b7237a9e810da2b53d161d2a626e50dde0cf7c",
+    "qa.cjs": "b733e46d33c59e88d70e67d3ee82e81207a6b5e4925010272bd064d9fe50c846",
+    "render.cjs": "97c6c21c6a0e0809de052a9c471010ab5d02b935462b7f2c854a799e4ae3d9f4",
+    "sheets.cjs": "39f04ee9d6fd8265d6504ab139e1cc5194ca107998c202ac2bba1a7ab9d47258",
+    "sound.cjs": "54ad39b03e3aee9bf595d82d252f52b82b135ed7c018317419b480558fa4c382",
+    "studio.js": "9c34901ef39ab46077a83dbed7b3e67536badfda59d34b740e248b8652cafa89",
+    "timeline.json": "1e5301dd7cf995bdf7e0b008b324a5ca75a2ebf8dc4290057db55485629ddd84",
+    "原声剪辑.wav": "746ab7fb8505ec3b1b123755925c862afd687a702578a9ce2e0880725e38fe14",
+    "预览.html": "f8466a3373138e844b6917056f8f3a914eac00f95573a084fa35daa0cb10870d"
+  },
+  "issues": [],
+  "repeats": [
+    {
+      "frame": 18,
+      "repeat": true,
+      "newContext": true
+    },
+    {
+      "frame": 392,
+      "repeat": true,
+      "newContext": true
+    },
+    {
+      "frame": 584,
+      "repeat": true,
+      "newContext": true
+    },
+    {
+      "frame": 744,
+      "repeat": true,
+      "newContext": true
+    },
+    {
+      "frame": 1018,
+      "repeat": true,
+      "newContext": true
+    },
+    {
+      "frame": 1224,
+      "repeat": true,
+      "newContext": true
+    }
+  ],
+  "browser": "159.0.8154.113"
+}

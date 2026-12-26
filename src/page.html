@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>洛洛历险记 · 机战无双</title>
+<style>/*CSS*/</style></head>
+<body>
+<canvas id="world" aria-label="荒漠战场"></canvas>
+<div id="vignette"></div>
+<main id="hangar" hidden>
+<header>
+ <div class="brand"><svg viewBox="0 0 64 50"><path d="M0 4h21l11 13L43 4h21L51 20H40L32 31 24 20H13zM9 22l13 2 10 12 10-12 13-2-8 11-6 2-9 12-9-12-6-2zM24 3h16l-8 10z"/></svg><h1>洛洛历险记</h1><strong>机战无双</strong></div>
+ <nav id="filters"><button data-f="0">全部 <b>9</b></button><button data-f="1">机车族 <b>4</b></button><button data-f="2">猛兽族 <b>5</b></button></nav>
+ <div class="utilities">
+ <button id="sound" title="声音设置" aria-label="声音设置"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+ <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+ </div>
+</header>
+<section id="roster" class="panel"><div class="sectTitle">出战机甲 <span id="ncount">09</span></div><div id="entries"></div></section>
+<section id="detail" class="panel">
+ <div id="camp"></div><h2 id="name"></h2>
+ <div id="rank"></div>
+ <div id="desc"></div>
+ <div id="stats"></div>
+ <div id="moves"><div class="sectTitle">战斗操作</div><div id="keys"></div></div>
+ <div id="actions"><div><button id="form"></button><button id="demo"><svg viewBox="0 0 20 20"><path d="M5 3L17 10 5 17Z"/></svg>动作演示</button></div>
+ <button id="start">出战！进入荒漠战场 <i></i></button></div>
+</section>
+<div id="rotate"><svg viewBox="0 0 28 22"><path d="M6 5C-3 9 1 16 13 16S30 9 22 5M9 12l5 4-5 4M10 7l4-2 4 2v5l-4 2-4-2Z"/></svg>拖动旋转<span></span>滚轮缩放</div>
+</main>
+<div id="battle" hidden>
+ <div id="hero"><img id="pilot" alt=""><div class="gauge"><div><strong id="heroName"></strong><small id="mode"></small></div><div class="hp"><i id="bar"></i></div><div class="energy"><i id="power"></i></div></div></div>
+ <div id="mission"><small id="round"></small><span id="score"></span><button id="return">选人 <kbd>M</kbd></button></div>
+ <div id="boss" hidden><b>金铁兽</b><div><i id="bossHP"></i></div></div><div id="signal"></div><div id="focus"></div><div id="mark"></div>
+ <div id="chain"></div><div id="help"></div>
+ <div id="skill"><kbd>Q</kbd><span id="skillName"></span><small id="cool"></small></div>
+ <div id="event"></div>
+</div>
+<div id="hurt"></div>
+<div id="overlay" hidden>
+<section class="panel">
+ <div id="subTitle"></div><h2 id="status"></h2><p id="report"></p>
+ <div id="guide"></div>
+ <div class="toggles"><button id="music"></button><button id="effects"></button><button id="quality"></button></div>
+ <button class="primary" id="resume">继续战斗</button>
+ <div class="toggles" id="more"><button id="retry">重新出战</button><button id="back">返回选人</button></div>
+</section></div>
+<div id="loading"><h2>机战无双</h2><p id="loadText">正在准备出战机甲…</p></div>
+<!--THEME-->
+<script>window.onerror=function(m){document.querySelector('#loading').hidden=false;document.querySelector('#loadText').textContent='启动时遇到问题，请用新版 Chrome 或 Edge 打开，确认浏览器已启用图形加速。 '+m}</script>
+<script>/*GAME*/</script></body></html>

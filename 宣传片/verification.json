@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "input": "G:\\洛洛历险记项目\\龙卷风·能源之城·游戏宣传片.mp4",
+  "expected": {
+    "frames": 1290,
+    "fps": "30",
+    "width": 1920,
+    "height": 1080,
+    "duration": 43.0,
+    "audio": "required"
+  },
+  "actual": {
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "43.000000",
+      "size": "105439413"
+    },
+    "video_streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "43.000000",
+        "nb_frames": "1290",
+        "nb_read_frames": "1290",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "audio_streams": [
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "43.000000",
+        "nb_frames": "2017",
+        "nb_read_frames": "2016"
+      }
+    ],
+    "subtitle_streams": [],
+    "other_streams": [],
+    "measured_frames": 1290,
+    "video_duration": 43.0,
+    "duration_source": "video_stream",
+    "duration_tolerance_seconds": 0.016666666666666666
+  },
+  "errors": [],
+  "decode": {
+    "requested": true,
+    "returncode": 0,
+    "stderr": ""
+  }
+}

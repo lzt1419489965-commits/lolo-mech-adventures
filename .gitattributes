@@ -1,0 +1,4 @@
+* text=auto
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+hero-transform.json filter=lfs diff=lfs merge=lfs -text

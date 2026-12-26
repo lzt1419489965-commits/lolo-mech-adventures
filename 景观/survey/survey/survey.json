@@ -1,0 +1,17 @@
+{
+  "version": 4,
+  "source": {
+    "path": "survey.mp4",
+    "duration": 12.0,
+    "size": [
+      480,
+      270
+    ],
+    "fps": 12.0
+  },
+  "rounds": [
+    [
+      "overview"
+    ]
+  ]
+}

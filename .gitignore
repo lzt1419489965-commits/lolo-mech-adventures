@@ -1,0 +1,32 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.blend[0-9]
+*.log
+*.part
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+Thumbs.db
+.DS_Store
+
+# Offline builds and local preview output
+/洛洛历险记·机战无双.html
+/龙卷风·能源之城.html
+/龙卷风·步态对照.html
+/机械腿步态实验.html
+/暮峡环城.html
+/checks/test.html
+/龙卷风出战/test.html
+/宣传片/预览.html
+/宣传片/master/
+
+# Local reference media
+*.mp3
+*.mp4
+*.wav
+*.mov
+*.zip
