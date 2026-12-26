@@ -1,7 +1,9 @@
 import {createJet} from './jet.js';
 import {createDozer} from './dozer.js';
 import {beast} from './armor.js';
-import {warrior} from './support.js';
+import {warrior, leopard} from './support.js';
+import {createPilihuo} from './pilihuo.js';
+import {createFireDragon} from './fire-dragon.js';
 const specs=[
  ['霹雳火','时光之城守将','跑车','雷霆半月斩',91,95,79,'挥刀突进，用弧形刀光横扫前方。切换跑车后可高速穿过敌阵。',0xff6736],
  ['超音速','风雪之城城主','战斗机','破空寒冰砍',88,98,72,'展开双翼低空突袭，锁定目标后连续扫射。切回机甲，用寒冰斩击穿敌阵。',0x65ceff],
@@ -14,5 +16,12 @@ const specs=[
  ['黑铁兽','狂野之城先锋','','铁甲旋风',75,79,82,'借冲刺缩短距离，交替挥爪，随后用旋风攻击扫倒身边的敌人。',0xa4abba]
 ];
 export const roster=specs.map(([name,rank,form,skill,atk,spd,def,desc,tint],id)=>({id,name,rank,form,skill,atk,spd,def,desc,tint,faction:id<4?'机车族':'猛兽族'}));
-export const makeModel=id=>id===1?createJet():id===2?createDozer():id>5?beast(id):warrior(id);
+export function makeModel(id) {
+  if (id === 12) return createFireDragon();
+  if (id === 0) return createPilihuo();
+  if (id === 1) return createJet();
+  if (id === 2) return createDozer();
+  if (id === 10 || id === 11) return leopard(id);
+  return id > 5 ? beast(id) : warrior(id);
+}
 export const rest=()=>({time:0,phase:0,run:0,morph:0,boost:0,air:0,attack:0,combo:0,skill:0,hurt:0,bank:0,aim:0,block:0});

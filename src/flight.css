@@ -1,0 +1,146 @@
+/* Tactical flight display. The combat canvas stays transparent to input. */
+#flightDisplay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#battle.tactical{
+ --glass:linear-gradient(106deg,#08182adc,#101c2dc9 63%,#0b1c319e);
+ --trim:#a8eeff8c;--cut:polygon(.72rem 0,100% 0,100% calc(100% - .72rem),calc(100% - .72rem) 100%,0 100%,0 .72rem);
+}
+#battle.tactical::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 46%,transparent 49%,#00142c14 76%,#000c235c 114%);
+}
+#battle.tactical :is(#mission,#pause,#help,#skill,#assist,#radio){
+ background:var(--glass);clip-path:var(--cut);border-radius:0;
+ border:0;border-top:1px solid var(--trim);border-bottom:1px solid #deffff38;
+ box-shadow:none;text-shadow:0 1px 3px #030819;
+}
+#battle.tactical kbd{
+ background:#15243f4d;border:1px solid #ceeeffc4;box-shadow:none;border-radius:.1rem;
+ font:600 .9rem/1.1 var(--lcd);padding:.14rem .36rem;color:#ebffff
+}
+#battle.tactical #pause{height:2.53rem;min-width:0;padding:.45em .87em;gap:.61em}
+#battle.tactical #pause:hover,#battle.tactical #return:hover{background:#105d7e}
+@media(min-aspect-ratio:1.24) and (min-width:681px){
+ #battle.tactical #pause{left:calc(2.6vw + min(17.8vh,13.4vw))}
+}
+#battle.tactical #mission{
+ min-height:2.53rem;padding:.37rem .72rem .36rem 1rem;gap:.87rem;
+ background:linear-gradient(110deg,#0b1933ad,#071829d6 55%,#193043d6);border-top-color:#9fe7ffb5
+}
+#battle.tactical #mission #round{color:#e7feff;font-size:.98rem}
+#battle.tactical #mission #score{font-size:.93rem;color:#d0f3ff;font-variant-numeric:tabular-nums;padding:0 0 0 1em}
+#battle.tactical #mission #return{font-size:.83rem;padding:.24em .43em;border-radius:0;background:#b3d8f020}
+#battle.tactical #signal{
+ top:12.7%;font-size:1.24rem;line-height:1.34;letter-spacing:.14em;
+ text-shadow:0 1px 3px #06152f,0 2px 8px #0b1529
+}
+#battle.tactical #signal:not(.technique):not(:empty){
+ padding:.29rem 3rem .37rem;
+ background:linear-gradient(90deg,transparent,#0f203866 19%,#0f20387a 81%,transparent);
+ border-image:linear-gradient(90deg,transparent,#e0ffffba,transparent) 1;border-bottom:1px solid;
+}
+#battle.tactical #signal.technique{
+ top:15.1%;font-size:min(3.2vw,4.56vh);letter-spacing:.13em;text-shadow:none;
+ filter:drop-shadow(.025em .045em 0 #142840) drop-shadow(0 .05em .13em #001432)
+}
+#battle.tactical #boss{top:3.1%;font-size:1rem;letter-spacing:.09em}
+#battle.tactical #boss>div{height:.56rem;padding:0;border:1px solid #ffdfc0a6}
+#battle.tactical #chain{top:30%;right:1.7vw;font-size:1rem;letter-spacing:.1em;color:#ffecb4}
+#battle.tactical #chain b{font:italic 800 2.27rem/1 Arial;color:#fff}
+#battle.tactical #event{top:79.5%;font-size:.98rem}
+#battle.tactical.story-battle #event{top:70%}
+#battle.tactical #radio{font-size:1.04rem;bottom:16.8%;line-height:1.46;max-width:56vw}
+#battle.tactical #speaker{color:#90fffa}
+#battle.tactical #help{
+ bottom:4.35vh;left:50%;transform:translateX(-50%);width:max-content;max-width:43vw;
+ border:none;padding:.42rem .94rem .44rem;gap:.56rem .96rem;
+ background:linear-gradient(100deg,#03102445,#00163295,#00102773);font-weight:600;
+}
+#battle.tactical #help kbd{font-size:.78rem;background:#05142856;padding:.13rem .31rem}
+#battle.tactical #skill,#battle.tactical #assist{
+ padding:.66rem .92rem .78rem;right:2.7vw;bottom:4.27vh;
+ min-width:12.67rem;font-size:.97rem;letter-spacing:.07em;color:#fff;
+ border-color:#a7fbffae;
+}
+#battle.tactical #skill::after{
+ content:"";position:absolute;inset:auto .9rem .24rem;
+ height:.17rem;background:linear-gradient(to right,#84ffff var(--ready,100%),#658a9c66 var(--ready,100%))
+}
+#battle.tactical #assist{bottom:calc(4.27vh + 3.37rem);color:#a4fffd}
+#battle.tactical :is(#skill,#assist) kbd{font:bold 1.12rem var(--lcd);min-width:1.93rem;color:#8cfff9;border-color:#80fff9}
+#battle.tactical :is(#skill,#assist) small{font-size:.85rem;letter-spacing:.02em;margin-left:auto;color:#aefbff}
+#battle.tactical :is(#skill.used,#assist.used){filter:saturate(.48)}
+#battle.tactical #hero{
+ width:clamp(20rem,26vw,25rem);left:2.6vw;bottom:4.26vh;gap:0;
+ filter:drop-shadow(0 1px 4px #04132666);align-items:center;
+}
+/* Retain the episode's round portrait and colour channels in both displays. */
+#battle.tactical .portrait{width:6.6rem;padding:.25rem}
+#battle.tactical #heroLevel{font-size:.89rem}
+#battle.tactical #heroLevel.super{color:#ffdf98}
+#battle.tactical .gauge{
+ margin-left:-3.3rem;display:grid;align-items:center;grid-template-columns:2.2rem 1fr 4.9rem;
+ gap:.22rem .4rem;padding:.39rem .8rem .52rem 3.85rem;
+ background:linear-gradient(107deg,#04172cd9,#0b1a3099);clip-path:var(--cut);
+ border-top:1px solid #9be8f6ad;
+}
+#battle.tactical .combatant{grid-column:1/-1;padding:0;margin:0 0 .13rem;font-size:.98rem}
+#battle.tactical #heroName{font-size:1.11rem;letter-spacing:.09em}
+#battle.tactical #mode{font-size:.78rem;color:#c7f6ff}
+#battle.tactical .gaugeText,#battle.tactical .xpLine{display:contents;font:600 .86rem/1.18 var(--lcd);letter-spacing:.045em}
+#battle.tactical .gaugeText b,#battle.tactical .xpLine b{font-size:.83rem;letter-spacing:.055em}
+#battle.tactical .gaugeText span,#battle.tactical .xpLine span{text-align:right;letter-spacing:0;color:#fff}
+#battle.tactical .gaugeText{color:#93ffff}
+#battle.tactical .combatant+.gaugeText{color:#ffd0ab}
+#battle.tactical .xpLine{color:#ffb9f7}
+#battle.tactical .hp,#battle.tactical .energy,#battle.tactical .xpLine i{
+ grid-column:2;margin:0;height:.49rem;border-radius:0;border:none;box-shadow:none;background:#6eb1d52e;
+}
+#battle.tactical .hp{grid-row:2}
+#battle.tactical .energy{grid-row:3}
+#battle.tactical #bar{background:linear-gradient(#fff,#ffab73 32%,#ff5125 72%,#bc3c1b)}
+#battle.tactical .danger #bar{background:linear-gradient(to right,#ff553b,#ffb570)}
+#battle.tactical .danger #hpValue{color:#ffab88}
+#battle.tactical #power{background:linear-gradient(#fff,#a2ffff 34%,#1de9ed 67%,#007d9a)}
+#battle.tactical #xpBar{background:linear-gradient(to right,#be83ff,#ffb1f3);box-shadow:none}
+#battle.tactical #rankNotice{bottom:calc(100% + .63rem);left:0;font-size:.93rem;background:linear-gradient(100deg,#03132cdb,#03132c8c 71%,transparent)}
+#battle.tactical #rankNotice b{font-size:1.02rem}
+#battle.tactical #rankNotice span{font-size:.86rem}
+#battle.tactical #enemyPlate{
+ min-width:6.43rem;letter-spacing:.04em;font-size:.81rem;color:#fff;filter:drop-shadow(0 .09em .19em #110710b0);
+}
+#battle.tactical #enemyPlate>div{border-radius:0;padding:.19rem .4rem;background:linear-gradient(90deg,#3b1627b5,#240b1994)}
+#battle.tactical #enemyPlate span{color:#ffdad0}
+#battle.tactical #enemyPlate>i{background:linear-gradient(to right,#ff694f var(--left),#310e1de6 var(--left));border:0;height:.21rem}
+#battle.tactical #enemyPlate.locked{outline:none}
+#battle.tactical #enemyPlate.locked>div{background:#711626cb}
+#battle.tactical #enemyPlate.danger>div{background:#9b1705dd}
+#battle.tactical .impactNumber{font-size:1.17rem;font-family:Arial,sans-serif}
+#battle.tactical .impactNumber.heavy{font-size:1.48rem}
+@media(max-aspect-ratio:1.35){
+ #battle.tactical #help{display:none}
+ #battle.tactical #hero{width:29vw;min-width:20.3rem}
+}
+@media(max-aspect-ratio:1.19){
+ #battle.tactical #boss{top:10%;width:39vw;left:50%}
+ #battle.tactical #signal{top:18.3%}
+ #battle.tactical #signal.technique{top:18.9%}
+}
+@media(max-aspect-ratio:1/1){
+ #battle.tactical #mission,#battle.tactical.story-battle #mission{max-width:77vw;gap:.46rem}
+ #battle.tactical #radio{max-width:88vw;bottom:19%}
+ #battle.tactical #hero{min-width:0;width:54vw;gap:.26rem;left:2.2vw}
+ #battle.tactical .gauge{grid-template-columns:1.9rem 1fr 4.22rem;gap:.2rem .24rem;margin-left:-6.25vw;padding:.34rem .54rem .34rem 7.15vw}
+ #battle.tactical .portrait{width:12.5vw}
+ #battle.tactical .gaugeText,#battle.tactical .xpLine{font-size:.8rem}
+ #battle.tactical #skill,#battle.tactical #assist{font-size:.85rem;min-width:0;gap:.35rem;padding:.5rem .61rem .78rem}
+ #battle.tactical #skill kbd,#battle.tactical #assist kbd{font-size:.88rem;min-width:1.5rem}
+ #battle.tactical #skill small,#battle.tactical #assist small{font-size:.73rem}
+ #battle.tactical #heroLevel{font-size:.87rem}
+ #battle.tactical #signal.technique{font-size:min(6vw,4.1vh)}
+ #battle.tactical #rankNotice{font-size:.83rem}
+}
+@media(max-width:375px){
+ #battle.tactical .portrait{width:10.9vw}
+ #battle.tactical #heroLevel{font-size:.71rem}
+ #battle.tactical #skill,#battle.tactical #assist{letter-spacing:0}
+}

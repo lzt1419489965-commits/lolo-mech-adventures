@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {createStrikeFX} from './strike-fx.js';
+import {createTrails} from './combat-trails.js';
 
 const {cos,sin,PI,random,max,min}=Math;
 const TAU=2*PI;
@@ -119,7 +121,7 @@ function billboardBatch(group,capacity,additive,texture){
         vec4 c=shade;
         if(kind==0.){
           c.a*=texture2D(cloud,mask).r;
-        }else if(kind==1.){
+        }else if(kind==1.||kind==4.){
           float a=max(0.,1.-r);
           c.a*=a*(.63+.96*mask.x);
           c.rgb+=.45*pow(a,5.);
@@ -147,6 +149,7 @@ function billboardBatch(group,capacity,additive,texture){
     Object.assign(p,{kind,x:pos.x,y:pos.y,z:pos.z,t:0,w,h,duration,vx,vy,vz,alpha,gravity,grow,
       angle:rand(0,TAU),spin:rand(-1.9,1.9),color:tint(hex)});
     live.push(p);
+    return p;
   }
   function update(dt){
     let n=0;
@@ -372,14 +375,15 @@ export function createFX(scene) {
       glints.add(1,pos,i%4?color:0xfff4cd,rand(.35,1.33),k,rand(.19,.47),
         cos(a)*s,rand(-2,10),sin(a)*s,1.45,18,-.57);
     }
-    glints.add(2,pos,color,2.35,2.35,.14,0,0,0,1.23,0,.43);
+    glints.add(2,pos,color,1.59,1.59,.114,0,0,0,.81,0,.31);
     flash(pos,color,3.7);
   }
   function blast(pos,color=0xff862a,scale=1){
-    sparks(pos,color,26);
-    chips.add(pos,13,scale,true);
-    glints.add(2,pos,color,8*scale,8*scale,.32,0,.8,0,1.46,0,.61);
-    for(let i=0;i<12;i++){
+    const small=scale<.6;
+    sparks(pos,color,small?10:26);
+    chips.add(pos,small?6:13,scale,true);
+    glints.add(2,pos,color,5.4*scale,5.4*scale,.21,0,.8,0,.94,0,.51);
+    for(let i=0;i<(small?6:12);i++){
       const a=rand(0,TAU),r=rand(.4,4.8)*scale,w=rand(1.11,3.4)*scale;
       const vx=r*cos(a),vz=r*sin(a);
       glints.add(3,pos,i%3?color:0xff4114,w,w,rand(.36,.67),vx,rand(.81,5.61),vz,.99,0,.98);
@@ -387,12 +391,12 @@ export function createFX(scene) {
     }
     flash(pos,color,23*scale);
   }
-  function slash(pos,yaw,color=0x6edfff,radius=4,side=1){
+  function slash(pos,yaw,color=0x6edfff,radius=4,side=1,bank=0,pitch=0){
     const m=borrow(arcs,sweep,slashMaterial,12,color);
     m.renderOrder=8;
     m.material.uniforms.side.value=side;
     m.position.copy(pos);
-    m.rotation.y=yaw;
+    m.rotation.set(pitch,yaw,bank,'YXZ');
     m.scale.setScalar(radius);
   }
   function quake(pos,color=0xffb43e,radius=14){
@@ -404,7 +408,7 @@ export function createFX(scene) {
     const s=radius/14;
     point.set(pos.x,.19,pos.z);
     chips.add(point,58,s);
-    glints.add(2,point,color,9*s,6*s,.41,0,.7,0,1.08,0,1.05);
+    glints.add(2,point,color,6*s,3*s,.29,0,.7,0,.73,0,.84);
     flash(point,color,23*s);
     for(let i=0;i<107;i++){
       const a=rand(0,TAU),speed=rand(9,35)*s,k=rand(.025,.106);
@@ -418,7 +422,10 @@ export function createFX(scene) {
         r*cos(a),rand(.4,3.07)*s,r*sin(a),.68,0,1.23);
     }
   }
+  const strike=createStrikeFX(group,glints,mist,flash,borrow);
+  const trails=createTrails(group,glints,mist);
   function update(dt){
+    strike.update(dt);
     if(crystal.visible)iceStep(dt);
     lightPower*=Math.exp(-dt*13);
     light.intensity=lightPower<.01?0:lightPower;
@@ -436,7 +443,7 @@ export function createFX(scene) {
     for(const m of waves)m.visible=false;
     for(const m of arcs)m.visible=false;
     crystal.visible=false;light.intensity=lightPower=0;
-    mist.clear();glints.clear();chips.clear();
+    mist.clear();glints.clear();chips.clear();strike.clear();trails.clear();
   }
-  return {update,clear,dust,sparks,blast,slash,quake,freeze};
+  return {update,clear,dust,sparks,blast,slash,quake,freeze,strike,trails};
 }

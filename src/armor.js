@@ -64,7 +64,8 @@ function cached(id,build){
 }
 export function beast(id=7){
  return cached(id,()=>{
- const c=[0xc99a3d,0x99a4b7,0x43495b][id-6],ed=id===6?0xf4cd6c:id===8?0x77788a:0xe2ebf1;
+ const c=[0xc99a3d,0x99a4b7,0x43495b,0x23884d][id-6];
+ const ed=[0xf4cd6c,0xe2ebf1,0x77788a,0x88cc76][id-6];
  const root=new T.Group(),body=joint(root),parts=[body];
  ball(body,dark,0,-.15,.05,.91,.85,.85);
  box(body,iron,0,-.74,.06,1.48,.39,1.37,.16);

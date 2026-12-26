@@ -6,14 +6,14 @@ export function createSounds() {
     theme.loop = true
     theme.volume = .23
   }
-  let music = true, effects = true, paused = false, unlocked = false
+  let music = true, effects = true, paused = false, unlocked = false, cinematic = false
   let ctx, output, noise, motor
   const last = new Map()
   const vary = amount => 1 + amount * (Math.random() * 2 - 1)
 
   function syncTheme() {
     if (!theme) return
-    if (!unlocked || !music || paused) {
+    if (!unlocked || !music || paused || cinematic) {
       if (!theme.paused) theme.pause()
     } else if (theme.paused) {
       theme.play().catch(() => {})
@@ -106,6 +106,11 @@ export function createSounds() {
       tone('triangle',92,268,.56,volume*.22,delay,.114)
     }
     switch (name) {
+      case 'upgrade':
+        hiss(430,4750,.36,.23,0,.11,1.2)
+        tone('sine',360,1560,.39,.092,.025,.06)
+        clang(1136,.064,.19)
+        break
       case 'select':
         tone('sine',715,836,.073,.111)
         tone('sine',1440,1240,.093,.057,.033)
@@ -276,6 +281,10 @@ export function createSounds() {
     if (paused) ctx.suspend().catch(() => {})
     else ctx.resume().catch(() => {})
   }
-  return {unlock,play,engine,toggleMusic,toggleEffects,pause,
+  function setCinematic(active) {
+    cinematic = active
+    syncTheme()
+  }
+  return {unlock,play,engine,toggleMusic,toggleEffects,pause,setCinematic,
     get music(){return music},get effects(){return effects}}
 }

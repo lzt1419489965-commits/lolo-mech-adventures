@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
  p.on('console',m=>{if(['error'].includes(m.type())){failures.push(m.text());console.log(m.text())}});
  p.on('request',r=>{if(r.url().startsWith('http'))failures.push(r.url())});
  const t=Date.now();
- await p.goto(pathToFileURL(path.resolve('洛洛历险记·机战无双.html')).href);
+ await p.goto(pathToFileURL(path.resolve('洛洛历险记机战王.html')).href);
  await p.waitForSelector('.entry.on');
  console.log('启动用时 ms',Date.now()-t,'角色',await p.locator('.entry').count());
  await p.screenshot({path:'checks/出战选择.jpg',quality:95});

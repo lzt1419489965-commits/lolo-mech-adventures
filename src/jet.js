@@ -450,5 +450,5 @@ export function createJet(){
   }
  }
  pose()
- return {root,pose}
+ return {root,pose,nozzles:jets.map(({plume})=>plume)}
 }

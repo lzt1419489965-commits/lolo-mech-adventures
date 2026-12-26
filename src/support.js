@@ -141,6 +141,138 @@ function rotor(g,x,y,z,r,c){
  rod(g,c,[x,y,z-.034],[x,y,z-.08],r*.82);
  for(let i=-1;i<2;i++)box(g,iron,x,y+i*r*.34,z-.089,r*(i===0?1.28:1.136),r*.129,.029,0);
 }
+
+// The mine guards share the warrior rig's shoulder, hip and knee pivots.
+// Their folded shoulder blades stay on the upper arms during a strike.
+export function leopard(id) {
+  return cached(id, () => {
+    const commander = id === 10;
+    const shell = commander ? 0x9932db : 0x585a64;
+    const plate = commander ? 0x531280 : 0x242631;
+    const blade = commander ? 0x3c0b69 : 0x181a22;
+    const ridge = commander ? 0xbb5ef7 : 0x83858e;
+    const mask = commander ? 0x280d55 : 0x4e515a;
+    const accent = commander ? 0x179186 : 0x80334b;
+    const root = new T.Group();
+    const body = joint(root, 0, 2.18);
+    const head = joint(body, 0, 1.96, -.105);
+    const tail = joint(body, 0, -.05, .31);
+    const parts = [body, head, tail];
+    let rightArm;
+
+    rod(body, blade, [0,-.17,0], [0,.58,0], .46, .37);
+    ball(body, plate, 0,-.07,0, .56,.38,.48);
+    ball(body, shell, 0,1.01,0, .96,.765,.625);
+    const chest = [[-.46,.7],[.46,.7],[.48,.18],[.44,-.53],[0,-.69],[-.44,-.53],[-.48,.18]];
+    fin(body, shell, 0,.99,0, chest,1.18);
+    fin(body, plate, 0,1,-.6, chest.map(([x,y]) => [x*.9,y*.93]), .09);
+    mark(body, 0,.96,-.689, 0xdb2737,1.26);
+    for (let i=0; i<2; i++) {
+      platePair(body, plate, 0,.99-i*.082,-.725, [[0,0],[.111,.05],[0,-.015]], .009);
+    }
+    fin(body, plate, 0,1,.596, chest.map(([x,y]) => [x*.73,y*.91]), .06);
+    fin(body, 0x28a3aa, 0,1,.64, [[0,.19],[.056,0],[0,-.095],[-.056,0]], .016);
+
+    rod(head, blade, [0,-.4,0], [0,-.14,0], .206);
+    box(head, mask, 0,.026,0, .613,.56,.53,.126);
+    ball(head, mask, 0,.154,-.022, .331,.219,.288);
+    box(head, mask, 0,-.136,-.267, .498,.251,.246,.079);
+    box(head, blade, 0,-.145,-.395, .307,.035,.039,.009);
+    box(head, blade, 0,-.064,-.359, .218,.113,.135,.037);
+    for (const s of both) {
+      const points = shape => shape.map(([x,y]) => [s*x,y]);
+      rod(head, plate, [s*.26,.006,.03], [s*.352,.006,.03], .11);
+      box(head, plate, s*.103,.311,-.072, .044,.081,.36,.01,-.24);
+      fin(head, blade, 0,0,-.279, points([[.014,.061],[.296,.158],[.286,-.05],[.018,-.046]]), .091);
+      fin(head, redLed, 0,0,-.335, points([[.044,.037],[.245,.111],[.258,-.01],[.048,-.014]]), .018);
+      rod(head, mask, [s*.214,-.045,-.283], [s*.259,-.253,-.255], .058,.041);
+
+      ball(body, shell, s*.577,1.025,0, .39,.725,.591);
+      for (let i=0; i<2; i++) {
+        box(body, plate, s*.595,1.19+i*.056,-.551+i*.011, .219,.023,.047,0,0,-s*.082);
+      }
+      box(body, accent, s*.567,1.235,.565, .217,.383,.067,.026,-.24);
+      const arm = joint(body,s*.962,1.22,0);
+      const leg = joint(root,s*.532,2.18,0);
+      const shin = joint(leg,0,-.92,0);
+      if (s > 0) rightArm = arm;
+      parts.push(arm,leg,shin);
+      ball(arm, blade, 0,0,0, .236,.246,.24);
+      for (let layer=0; layer<2; layer++) {
+        const x = layer*.07, y = layer*.035;
+        fin(arm, layer ? plate : blade, 0,0,-.118+.224*layer,
+          points([[.02,-.08],[.119,.179],[.534+x,.437+y],[.968+x,.421+y],[.595+x,.084],[.19,-.082]]), .184);
+      }
+      rod(arm, shell, [0,0,0], [s*.084,-.748,.086], .153,.198);
+      rod(arm, plate, [s*.042,-.656,.036], [s*.081,-.79,.006], .213);
+      rod(arm, shell, [s*.081,-.748,0], [s*.046,-1.342,-.293], .192,.292);
+      rod(arm, ridge, [s*.047,-1.271,-.258], [s*.046,-1.303,-.274], .289,.294);
+      fin(arm, blade, 0,-1.245,0,
+        points([[.125,-.05],[.211,.218],[.682,.462],[.941,.421],[.469,-.13],[.171,-.178]]), .316);
+      rod(arm, plate, [s*.046,-1.322,-.283], [s*.046,-1.443,-.345], .27);
+      box(arm, shell, 0,-1.57,-.364, .437,.44,.47,.075,.18);
+      for (let j=-1; j<=1; j++) {
+        box(arm, plate, j*.129,-1.592,-.586, .121,.242,.178,.033);
+        box(arm, mask, j*.129,-1.746,-.532, .121,.123,.239,.032,.181);
+      }
+      box(arm, shell, -s*.222,-1.541,-.531, .139,.237,.192,.034,0,0,s*.37);
+      ball(leg, plate, 0,-.038,0, .286,.29,.32);
+      ball(leg, shell, 0,-.473,-.042, .348,.57,.375,-.034,0,s*.18);
+      rod(shin, plate, [-.265,0,0], [.265,0,0], .232);
+      rod(shin, shell, [0,.004,0], [0,-.851,0], .244,.398,12);
+      box(shin, plate, 0,-.54,-.304, .338,.319,.104,.031,-.174);
+      box(shin, accent, 0,-.54,-.356, .267,.245,.051,.018,-.174);
+      box(shin, plate, 0,-1.052,-.207, .801,.409,1.181,.123);
+      box(shin, plate, 0,-.88,-.469, .717,.344,.649,.092,-.33);
+      for (let j=-1; j<=1; j++) {
+        box(shin, blade, j*.249,-1.116,-.743, .213,.23,.309,.075);
+        rod(shin, mask, [j*.249,-1.119,-.812], [j*.262,-1.232,-1.028], .088,.019,6);
+      }
+    }
+    const links = [[0,0,.025],[0,-.225,.34],[0,-.455,.623],[0,-.585,.958],
+      [0,-.578,1.316],[0,-.497,1.645],[0,-.32,1.953],[0,-.063,2.168]];
+    for (let i=1; i<links.length; i++) {
+      rod(tail, i%2 ? plate : shell, links[i-1], links[i], .108,.1,8);
+    }
+    if (commander) {
+      const sword = joint(rightArm,0,-1.583,-.445);
+      parts.push(sword);
+      rod(sword, dark, [.38,0,0], [-.556,0,0], .099);
+      rod(sword, iron, [-.343,-.29,0], [-.343,.28,0], .071);
+      fin(sword, 0x617689, 0,0,0, [[-.382,.106],[-1.141,.167],[-1.31,.261],[-1.441,.452],
+        [-1.931,.191],[-2.614,-.049],[-2.34,-.177],[-.382,-.224]],.084);
+      fin(sword, 0xdceefa, 0,0,0, [[-.409,-.183],[-2.549,-.055],[-2.398,-.19],[-.409,-.245]],.1);
+      for (const x of [-.689,-1.013,-1.523]) {
+        rod(sword, iron, [x,.081,-.082], [x,.081,.082], .068,.068,6);
+      }
+    }
+    const paint = bake(root,.56);
+    return {root, paint, parts, motion([torso,helmet,whip,la,ll,lk,ra,rl,rk,sword],p) {
+      const step = sin(p.phase)*p.run;
+      const strike = sin(pi*p.attack);
+      const side = commander || p.combo%2 === 0 ? 1 : -1;
+      torso.position.y = 2.18 + .066*Math.abs(step) + .025*sin(p.time*2.6) - .084*p.run;
+      torso.rotation.set(-.19*p.run - .23*strike + .31*p.hurt, .12*step - .62*side*strike, -.04*step,'YXZ');
+      helmet.rotation.set(.086*p.run - .15*p.hurt, -.075*step + .23*side*strike, 0);
+      whip.rotation.set(.073*sin(p.time*3) - .069*p.run, .25*sin(p.time*2.1) - .19*step, 0);
+      if (sword) sword.rotation.set(.176*(1-strike),-.43 + .7*strike - .51*p.run,-.52 + 1.58*strike,'YXZ');
+      for (const s of both) {
+        const arm = s < 0 ? la : ra;
+        const leg = s < 0 ? ll : rl;
+        const knee = s < 0 ? lk : rk;
+        const lift = Math.max(0,s*cos(p.phase))*p.run;
+        const reach = s === side || p.combo === 2 ? strike : 0;
+        const swing = sword && s > 0 ? .4*p.run - .14*step : -.52*s*step;
+        const liftArm = .084 + swing*(1-Math.max(reach,p.aim)) + 1.32*reach + 1.06*p.aim;
+        arm.rotation.set(liftArm, 0, s*(.26 + .036*cos(p.time*2.6) - .22*reach));
+        leg.rotation.set(.537*s*step + .295*lift, 0, s*.083);
+        leg.position.y = 2.18 + .22*lift - .119*Math.abs(step);
+        knee.rotation.x = -.71*lift;
+      }
+    }};
+  });
+}
+
 export function warrior(id){
  return cached(id,()=>{
  const root=new T.Group(),bot=joint(root),body=joint(bot,0,2.4),vehicle=joint(root),parts=[bot,body,vehicle];

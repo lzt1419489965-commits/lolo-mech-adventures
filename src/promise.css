@@ -1,0 +1,246 @@
+#promise {
+  --side: clamp(18px,5.2vw,150px);
+  --night: #09111f;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 var(--side) 6vh;
+  font: clamp(13px,min(1.25vw,2.15vh),32px)/1.5 var(--font);
+  background: var(--night);
+  color: #f8faff;
+}
+.promise-art, .promise-art::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.promise-art { z-index: -1; overflow: hidden }
+.promise-art img {
+  position: absolute;
+  right: 0;
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+  mask-image: linear-gradient(90deg, transparent, black 41%);
+}
+.promise-art::after {
+  background: linear-gradient(100deg, var(--night) 12%, #09111fcc 34%, transparent 69%),
+    linear-gradient(180deg, #03091599, transparent 23%, transparent 65%, #030915c7);
+}
+.promise-header {
+  display: flex;
+  align-items: center;
+  min-height: max(55px,11.5vh);
+  gap: 1.4em;
+  text-shadow: 0 3px 9px #060b17;
+}
+.promise-header h2 {
+  font: italic 900 1.23em/1.1 'Noto Sans SC', var(--font);
+  letter-spacing: .08em;
+  border-left: 1px solid #c6d8ec55;
+  padding-left: 1.2em;
+}
+#promise button { touch-action: manipulation; border-radius: .2em }
+#promise button:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+#promiseBack {
+  background: #101b2a99;
+  border: 1px solid #cad9ea4d;
+  padding: .55em 1em;
+  font-size: .96em;
+}
+.promise-content {
+  align-self: center;
+  width: min(46vw,34em);
+  max-height: 100%;
+  padding: .5em;
+  margin-left: -.5em;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.promise-lines { text-shadow: 0 .14em .52em #070f1d }
+#promiseTitle {
+  font: 940 min(4.46vw,7.15vh)/1.42 'Noto Sans SC',var(--font);
+  transform: skewX(-7deg);
+  transform-origin: left bottom;
+  letter-spacing: .04em;
+  margin-bottom: .52em;
+}
+.promise-lines p {
+  font-size: 1.26em;
+  min-height: 5.55em;
+  line-height: 1.78;
+}
+#promiseSpeaker {
+  display: block;
+  width: fit-content;
+  border-left: .2em solid currentColor;
+  padding-left: .55em;
+  line-height: 1.15;
+  margin: 0 0 .62em;
+  color: var(--gold);
+  letter-spacing: .045em;
+}
+#promiseChoices {
+  display: grid;
+  gap: .78em;
+  margin-top: min(4vh,2em);
+}
+#promiseChoices button {
+  display: flex;
+  gap: .9em;
+  align-items: center;
+  padding: .82em 1.19em;
+  border: 1px solid #c9e3ff5c;
+  border-left: .18em solid #a1c7e7;
+  background: linear-gradient(100deg,#27394ded,#122034da);
+  font-size: 1.19em;
+  text-align: left;
+}
+#promiseChoices button:hover, #promiseChoices button:focus-visible {
+  background: linear-gradient(99deg,#684426f5,#2a211be6);
+  color: #ffe6ab;
+  border-color: var(--gold);
+}
+#promiseChoices kbd { font-size: .81em }
+#promiseChoices button span { margin-left: auto; font: bold 1.5em/1 Arial }
+#promiseChoices .declined { border-left-color: #ff855e; color: #ffd2bf }
+#promiseProgress { margin-left: auto; font-weight: 700 }
+#promiseProgress b { color: var(--gold); font: italic 800 1.54em Arial,sans-serif; margin-left: .26em }
+#promise.collecting .promise-art img { width: 100%; mask-image: none; object-position: 50% 16% }
+#promise.collecting .promise-art::after {
+  background: linear-gradient(180deg, #081327a8, transparent 19%, #07182d25 34%, #061329e8 73%, #08111f);
+}
+#promise.collecting .promise-content {
+  width: min(100%,82em);
+  margin: 0 auto;
+  align-self: end;
+  text-align: center;
+}
+#promise.collecting #promiseTitle { font-size: 2.45em; margin: 0 0 .25em }
+#promise.collecting .promise-lines p { min-height: 0; font-size: 1.15em }
+#promise.collecting #promiseSpeaker { display: inline; padding: 0; border: 0; margin-right: .9em }
+#promiseTokens {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: .9em;
+  margin: min(4.1vh,2.35em) auto .5em;
+}
+#promiseTokens button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.23em .26em .84em;
+  border: 1px solid color-mix(in srgb, var(--tint) 51%, #19253a);
+  background:
+    radial-gradient(ellipse at 50% 45%,color-mix(in srgb, var(--tint) 17%, transparent),transparent 69%),
+    linear-gradient(143deg,#24334aea,#0b1527f7);
+  box-shadow: inset 0 .18em .04em #ffffff13, 0 .28em .65em #03091466;
+  transition: transform .18s ease, border-color .18s, background-color .18s;
+}
+#promiseTokens button:enabled:hover {
+  transform: translateY(-.38em);
+  border-color: var(--tint);
+}
+#promiseTokens button:disabled {
+  opacity: 1;
+  color: var(--gold);
+  border-color: var(--gold);
+  background: linear-gradient(165deg,#614326b5,#241915d4);
+}
+#promiseTokens kbd {
+  position: absolute;
+  left: .46em;
+  top: .42em;
+  font: 700 .85em/1.2 Arial, sans-serif;
+}
+#promiseTokens canvas {
+  position: static;
+  width: min(76%,13vh);
+  height: auto;
+  margin: .23em 0 .56em;
+  filter: drop-shadow(0 .12em .15em #000b) drop-shadow(0 0 .41em color-mix(in srgb,var(--tint) 45%,transparent));
+  pointer-events: none;
+}
+#promiseTokens b { font-size: 1.06em; white-space: nowrap }
+#promiseTokens button:disabled kbd { display: none }
+#promiseTokens button:disabled::after {
+  content: '';
+  position: absolute;
+  top: .65em;
+  right: .63em;
+  width: .88em;
+  height: .46em;
+  border: solid var(--gold);
+  border-width: 0 0 .17em .17em;
+  transform: rotate(-45deg);
+}
+#promiseOpen {
+  margin-top: min(3vh,1.6em);
+  padding: .72em 1.44em;
+  border: 1px solid #ffb478;
+  border-bottom: .18em solid #b43b14;
+  background: linear-gradient(113deg,#e1491e,#fc782c);
+  text-shadow: 0 .08em .25em #84250a87;
+  font-size: 1.3em;
+  font-style: italic;
+  letter-spacing: .06em;
+}
+#promiseOpen span { margin-left: 2.4em }
+#promise.ready .promise-art img { animation: promise-light 2.1s ease-out both }
+@keyframes promise-light {
+  0% { filter: brightness(1) }
+  22% { filter: brightness(1.7) saturate(1.15) }
+  100% { filter: brightness(1.13) }
+}
+@media (max-width: 860px) {
+  #promiseTokens { gap: .62em }
+  #promiseTokens kbd { font-size: .76em; background: none; border: none; box-shadow: none; left: 0; top: .21em }
+  #promiseTokens b { font-size: .92em }
+}
+@media (max-aspect-ratio: 1/1) {
+  #promise { --side: 4.4vw; padding-bottom: 3.5vh; font-size: clamp(13px,2.35vw,20px) }
+  .promise-header { min-height: max(55px,9vh); gap: .8em }
+  .promise-header h2 { font-size: 1.04em; padding-left: .76em }
+  .promise-art img { width: 100%; height: 61%; mask-image: none }
+  .promise-art::after {
+    background: linear-gradient(180deg,#091321bb,transparent 16%,transparent 28%,var(--night) 60%);
+  }
+  .promise-content { width: 100%; margin: 0 auto; align-self: end }
+  #promiseTitle { font-size: min(7.4vw,5.7vh); margin-bottom: .33em }
+  .promise-lines p { font-size: 1.13em; min-height: 5.5em }
+  #promise.collecting .promise-art img { height: 75% }
+  #promise.collecting #promiseTitle { font-size: min(6.2vw,4.5vh) }
+  #promise.collecting .promise-lines p { font-size: 1em; line-height: 1.65 }
+  #promiseTokens { grid-template-columns: repeat(8,minmax(0,1fr)); gap: .46em; margin-top: 2.2vh }
+  #promiseTokens button { grid-column: span 2; padding-bottom: .54em }
+  #promiseTokens button:nth-child(5) { grid-column: 2/span 2 }
+  #promiseTokens canvas { width: min(78%,9.1vh); margin-bottom: .32em }
+  #promiseTokens b { font-size: clamp(10px,2.8vw,18px) }
+  #promiseOpen { font-size: 1.12em; margin-top: 1.46vh }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  #promise { --side: 4vw; padding-bottom: 2.5vh; font-size: clamp(11px,3vh,14px) }
+  .promise-header { min-height: max(42px,12.5vh) }
+  .promise-content { width: 54vw }
+  #promiseTitle { margin-bottom: .25em }
+  .promise-lines p { font-size: 1.13em; line-height: 1.55; min-height: 5em }
+  #promiseChoices { margin-top: 1.5vh; gap: .5em }
+  #promiseChoices button { padding: .65em 1em; font-size: 1.12em }
+  #promise.collecting #promiseTitle { font-size: 1.9em }
+  #promiseTokens { margin-top: 1.8vh }
+  #promiseTokens button { padding: .76em .21em .47em }
+  #promiseTokens b { font-size: min(.95em,2.02vw) }
+  #promiseOpen { font-size: 1.03em; margin-top: 1.25vh; padding: .65em 1.24em }
+}
+@media (prefers-reduced-motion: reduce) {
+  #promise.ready .promise-art img { animation: none }
+  #promiseTokens button { transition: none }
+}

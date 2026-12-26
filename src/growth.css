@@ -1,0 +1,104 @@
+/* Combat readouts share the scanner's cyan LV and magenta EXP channels. */
+#stats{pointer-events:auto}
+#heroLevel{
+  position:absolute;bottom:-.24rem;left:50%;transform:translateX(-50%);
+  text-align:center;padding:.15em .68em .13em;min-width:56%;white-space:nowrap;
+  font:800 1.04rem/1.15 var(--lcd);letter-spacing:.045em;color:#bcffff;
+  border:1px solid #8dfbff;border-radius:.25em;background:linear-gradient(#103853,#051423);
+  text-shadow:0 0 .44em #01cdfc
+}
+#heroLevel.super{color:#ffe997;border-color:#ffc557;background:linear-gradient(#5a400e,#201003);text-shadow:0 0 .5em #ff7d1f}
+.xpLine,.resultLine{
+  display:flex;align-items:center;gap:.57em;
+  color:#ffbdff;letter-spacing:.05em;font:700 .94rem/1.1 var(--lcd);
+  font-variant-numeric:tabular-nums
+}
+.xpLine{
+  margin-top:.15rem;padding:.24rem .48rem .2rem 4rem;
+  background:linear-gradient(90deg,transparent,#1a0926e3 16%);
+  border-radius:0 0 .21rem .21rem;border-bottom:1px solid #ffb4ff7d
+}
+.xpLine i,.resultLine i{
+  flex:1;display:block;overflow:hidden;background:#360c38;box-shadow:inset 0 0 0 1px #c66cae69;
+  height:.49em;min-width:1.8em;border-radius:.08em;
+}
+.xpLine em,.resultLine em{
+  display:block;height:100%;background:linear-gradient(#fff,#fe90ff 30%,#ef39de 66%,#932b9c);
+  box-shadow:0 0 .5em #ff6cfd9e;transition:width .21s ease-out
+}
+/* In the field, EN uses the cyan portrait dial seen in the first duel.
+   The yellow EN channel stays on the pre-battle scanner. */
+#rankNotice{
+  position:absolute;left:.22rem;bottom:calc(100% + .76rem);
+  display:grid;gap:.18rem;white-space:nowrap;
+  max-width:max-content;background:linear-gradient(90deg,#050b1dd9 0%,#091b33d9 65%,transparent);
+  border-left:.21rem solid #ff97ff;letter-spacing:.045em;
+  color:#ffcdff;padding:.37em 2.15em .39em .76em;text-shadow:0 1px 3px #07122c;
+}
+#rankNotice b{font-size:1.14rem}
+#rankNotice span{font-size:.91rem;color:#d6faff}
+#rankNotice span:empty{display:none}
+#rankNotice.upgraded{border-color:#7cffff;color:#91ffff}
+#bossRank{color:#ffdd94;letter-spacing:.035em;font:700 .96em var(--lcd)}
+#strikeLabels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#enemyPlate{
+  position:absolute;transform:translate(-50%,-100%);min-width:7.52rem;
+  color:#ffe6c0;text-shadow:0 1px 2px #000;filter:drop-shadow(0 .1em .18em #04081380);
+  font:600 .85rem/1.21 var(--font);letter-spacing:.04em;
+}
+#enemyPlate>div{
+  display:flex;align-items:center;justify-content:space-between;gap:.62em;
+  background:linear-gradient(110deg,#1a1112db,#191322b0);padding:.27em .55em .18em;
+  border-radius:.22em .22em 0 0;
+}
+#enemyPlate span{color:#ffb991;font:bold 1.03em var(--lcd)}
+#enemyPlate>i{
+  display:block;height:.33em;background:linear-gradient(to right,#ff8b55 var(--left),#200d16dd var(--left));
+  border-bottom:1px solid #250e19
+}
+#enemyPlate.locked{color:#fff7a9;outline:1px solid #ffd568}
+#enemyPlate.danger>div{background:#971e13eb;color:white}
+#enemyPlate.danger b:before{content:'! ';color:#ffeb76}
+.impactNumber{
+  position:absolute;transform-origin:center;white-space:nowrap;
+  font:italic 900 1.35rem/1 var(--lcd);color:#fff;
+  text-shadow:0 2px 3px #250e05,0 0 4px #381509,1px 0 1px #080712,-1px 0 1px #080712
+}
+.impactNumber.heavy{font-size:1.78rem;color:#ffed9c}
+.impactNumber.ko{color:#ffdd87}
+#growthReport{
+  display:grid;gap:.46rem;padding:.7rem .94rem;margin-top:.8rem;
+  border:1px solid #8cceff52;border-left:.2rem solid #71ecff;
+  background:linear-gradient(110deg,#103d5c80,#0b112042);font-size:.95rem
+}
+#growthReport>div:first-child{display:flex;align-items:center;justify-content:space-between}
+#growthReport b{font:bold 1.19rem/1.2 var(--lcd);color:#96f6ff}
+#growthReport.upgraded b{color:#ffe295}
+#growthReport.upgraded{border-left-color:#ffd577}
+#growthReport small{font-size:.92em;line-height:1.4;color:#d2eaff}
+#growthReport small.unsaved{color:#ffd588}
+#growthReport span{color:#ffc5ff}
+#overlay .panel{overflow:auto;scrollbar-width:thin}
+#options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#options button{font-size:.9rem;white-space:nowrap;letter-spacing:0}
+#options button[aria-pressed=true]{color:#b7ffa6;border-color:#8eff7caa}
+#battle #signal.technique{
+  --flare:#71c6ff;font-size:min(4.5vw,5.55vh);
+  background-image:linear-gradient(#fff 13%,#fff 27%,var(--flare) 52%,#fff 90%);
+  filter:drop-shadow(.038em .05em 0 #1d172b) drop-shadow(0 .04em .06em #030612) drop-shadow(0 0 .19em var(--flare))
+}
+@media(max-aspect-ratio:1/1){
+  .xpLine{padding-left:8vw;font-size:.85rem;gap:.32rem}
+  #heroLevel{font-size:.9rem}
+  #rankNotice{font-size:.8rem}
+  #rankNotice b{font-size:.99rem}
+  #rankNotice span{font-size:.85rem}
+  #enemyPlate{font-size:.77rem}
+}
+@media(max-width:600px){
+  #options{grid-template-columns:1fr 1fr}
+  #options button{height:2.35rem}
+}
+@media(max-height:570px){
+  #growthReport{gap:.22rem;padding:.46rem .72rem;margin-top:.6rem}
+}

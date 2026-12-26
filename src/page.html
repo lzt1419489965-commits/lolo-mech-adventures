@@ -1,50 +1,106 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>洛洛历险记 · 机战无双</title>
+<title>洛洛历险记机战王</title>
 <style>/*CSS*/</style></head>
 <body>
-<canvas id="world" aria-label="荒漠战场"></canvas>
+<canvas id="tunnel" aria-hidden="true"></canvas>
+<canvas id="world" aria-label="机甲预览与战场"></canvas>
 <div id="vignette"></div>
-<main id="hangar" hidden>
-<header>
- <div class="brand"><svg viewBox="0 0 64 50"><path d="M0 4h21l11 13L43 4h21L51 20H40L32 31 24 20H13zM9 22l13 2 10 12 10-12 13-2-8 11-6 2-9 12-9-12-6-2zM24 3h16l-8 10z"/></svg><h1>洛洛历险记</h1><strong>机战无双</strong></div>
- <nav id="filters"><button data-f="0">全部 <b>9</b></button><button data-f="1">机车族 <b>4</b></button><button data-f="2">猛兽族 <b>5</b></button></nav>
- <div class="utilities">
- <button id="sound" title="声音设置" aria-label="声音设置"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
- <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+<main id="hangar" class="scanning" aria-label="出战选择" hidden>
+ <header>
+  <h1 class="brand"><span>洛洛历险记</span><strong>机战王</strong></h1>
+  <nav id="filters" aria-label="选择阵营">
+   <button data-f="0">全部 <b>9</b></button>
+   <button data-f="1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 6l14 5 5 7 5-7 14-5-4 11-10 4-5 10-5-10-10-4zM5 21l8 3 7 11 7-11 8-3-3 9-12 8L8 30zM13 4h14l-7 9z"/></svg>机车族 <b>4</b></button>
+   <button data-f="2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 7l13 6 7-11 7 11 13-6-5 18-15 14L5 25zm8 7 5 11 5-6zm24 0-10 5 5 6z"/></svg>猛兽族 <b>5</b></button>
+  </nav>
+  <div class="utilities">
+   <button id="manual" aria-label="战斗操作" aria-pressed="false" aria-controls="moves" title="战斗操作（I）"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM6 10h.2m3.6 0h.2m3.7 0h.2m3.7 0h.2M8 14h8"/></svg><span>战斗操作</span></button>
+   <button id="sound" title="游戏设置（Esc）" aria-label="游戏设置"><svg viewBox="0 0 24 24"><path d="M10 2h4l.65 2.7 1.9.96 2.58-.8 2.08 3.56-2.01 1.9v3.36l2.01 1.9-2.08 3.56-2.58-.8-1.9.96L14 22h-4l-.65-2.7-1.9-.96-2.58.8-2.08-3.56 2.01-1.9v-3.36l-2.01-1.9 2.08-3.56 2.58.8 1.9-.96z"/><circle cx="12" cy="12" r="3.45"/></svg></button>
+   <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></button>
+  </div>
+ </header>
+ <div id="monitor" class="scope">
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <div id="modelZone"></div>
+  <button id="appearance" aria-pressed="true" aria-keyshortcuts="V" title="切换扫描与实体显示（V）">
+   <svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 2.7l8.5 4.8v9L12 21.3l-8.5-4.8zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>查看实体</span>
+  </button>
+  <div id="rotate"><svg viewBox="0 0 28 22"><path d="M6 5C-3 9 1 16 13 16S30 9 22 5M9 12l5 4-5 4M10 7l4-2 4 2v5l-4 2-4-2Z"/></svg>拖动旋转<span></span>滚轮缩放</div>
+  <div id="nameplate">
+   <button id="prevUnit" aria-label="上一位战士" title="上一位战士（↑）"><svg viewBox="0 0 18 24"><path d="M15 1 2 12l13 11Z"/></svg></button>
+   <h2 id="name" aria-live="polite"></h2>
+   <button id="nextUnit" aria-label="下一位战士" title="下一位战士（↓）"><svg viewBox="0 0 18 24"><path d="M3 1l13 11L3 23Z"/></svg></button>
+  </div>
+  <section id="detail" aria-label="战士资料">
+   <div id="information">INFORMATION</div>
+   <div class="identity"><div id="camp"></div><div id="rank"></div></div>
+   <div id="stats"></div>
+   <div id="moves" hidden><div id="desc"></div><div id="keys"></div></div>
+   <div id="special"><span>绝招</span><strong id="moveTitle"></strong></div>
+   <div id="actions">
+    <button id="form" title="预览变形（Tab）"></button>
+    <button id="demo" title="动作演示（空格）"><svg viewBox="0 0 20 20"><path d="M5 3L17 10 5 17Z"/></svg>动作演示</button>
+   </div>
+  </section>
  </div>
-</header>
-<section id="roster" class="panel"><div class="sectTitle">出战机甲 <span id="ncount">09</span></div><div id="entries"></div></section>
-<section id="detail" class="panel">
- <div id="camp"></div><h2 id="name"></h2>
- <div id="rank"></div>
- <div id="desc"></div>
- <div id="stats"></div>
- <div id="moves"><div class="sectTitle">战斗操作</div><div id="keys"></div></div>
- <div id="actions"><div><button id="form"></button><button id="demo"><svg viewBox="0 0 20 20"><path d="M5 3L17 10 5 17Z"/></svg>动作演示</button></div>
- <button id="start">出战！进入荒漠战场 <i></i></button></div>
-</section>
-<div id="rotate"><svg viewBox="0 0 28 22"><path d="M6 5C-3 9 1 16 13 16S30 9 22 5M9 12l5 4-5 4M10 7l4-2 4 2v5l-4 2-4-2Z"/></svg>拖动旋转<span></span>滚轮缩放</div>
+ <div id="selection">
+  <section id="roster" aria-label="出战机甲"><div id="entries"></div></section>
+  <div class="modes">
+   <button id="campaign" aria-keyshortcuts="G">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 7v14"/></svg>
+    <span>单人剧情<small id="storyProgress"></small></span><kbd>G</kbd>
+   </button>
+   <button id="start" class="primary" aria-keyshortcuts="Enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 3 .7 11 11-3 3L4 6zM2.9 20.8l4.2-4.2m10 0 4.1 4.2M4.4 13.6l6 6m3.1 0 6-6M4.9 15.6l4-4.1m5.5-5.1 3.1-3.2L21 3l-.6 3.5-3.1 3.1"/></svg>自由战斗<kbd>↵</kbd></button>
+  </div>
+ </div>
 </main>
 <div id="battle" hidden>
- <div id="hero"><img id="pilot" alt=""><div class="gauge"><div><strong id="heroName"></strong><small id="mode"></small></div><div class="hp"><i id="bar"></i></div><div class="energy"><i id="power"></i></div></div></div>
+ <div id="entryFlash" aria-hidden="true">进入</div>
+ <div id="strikeLabels" aria-hidden="true">
+  <div id="enemyPlate" hidden><div><b></b><span></span></div><i></i></div>
+ </div>
+ <div id="hero">
+  <div id="rankNotice" role="status" hidden><b></b><span></span></div>
+  <div class="portrait"><img id="pilot" alt=""><b id="heroLevel"></b></div>
+  <div class="gauge">
+   <div class="combatant"><strong id="heroName"></strong><small id="mode"></small></div>
+   <div class="gaugeText"><b>HP</b><span id="hpValue"></span></div>
+   <div class="hp"><i id="bar"></i></div>
+   <div class="gaugeText"><b>EN</b><span id="enValue"></span></div>
+   <div class="energy"><i id="power"></i></div>
+    <div class="xpLine"><b>EXP</b><i><em id="xpBar"></em></i><span id="xpValue"></span></div>
+  </div>
+ </div>
  <div id="mission"><small id="round"></small><span id="score"></span><button id="return">选人 <kbd>M</kbd></button></div>
- <div id="boss" hidden><b>金铁兽</b><div><i id="bossHP"></i></div></div><div id="signal"></div><div id="focus"></div><div id="mark"></div>
- <div id="chain"></div><div id="help"></div>
+ <div id="boss" hidden><span><b id="bossName">金铁兽</b> <strong id="bossRank"></strong></span><div><i id="bossHP"></i></div></div><div id="signal"></div><div id="focus"></div><div id="mark"></div>
+ <div id="radio" hidden><b id="speaker"></b><span id="callout"></span></div>
+ <div id="assist" hidden><kbd>R</kbd><span id="partner"></span><small id="assistTime"></small></div>
+ <div id="chain"></div>
+ <div id="help"></div>
+ <button id="pause" aria-label="暂停与操作说明" title="暂停（Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><kbd>Esc</kbd></button>
  <div id="skill"><kbd>Q</kbd><span id="skillName"></span><small id="cool"></small></div>
  <div id="event"></div>
 </div>
 <div id="hurt"></div>
 <div id="overlay" hidden>
-<section class="panel">
+<section class="panel scope" role="dialog" aria-modal="true" aria-labelledby="status">
+ <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
  <div id="subTitle"></div><h2 id="status"></h2><p id="report"></p>
+ <div id="growthReport" hidden></div>
  <div id="guide"></div>
- <div class="toggles"><button id="music"></button><button id="effects"></button><button id="quality"></button></div>
+ <div class="toggles" id="options">
+  <button id="music"></button><button id="effects"></button><button id="quality"></button>
+  <button id="cameraMode" title="平稳模式关闭近战运镜、停顿、慢动作和震屏"></button>
+  <div id="hudMode" role="group" aria-label="战斗仪表" aria-keyshortcuts="V" title="切换战场仪表（V）">
+   战斗仪表 <button id="episodeHud">原片</button><button id="tacticalHud">战术</button><kbd>V</kbd>
+  </div>
+ </div>
  <button class="primary" id="resume">继续战斗</button>
  <div class="toggles" id="more"><button id="retry">重新出战</button><button id="back">返回选人</button></div>
 </section></div>
-<div id="loading"><h2>机战无双</h2><p id="loadText">正在准备出战机甲…</p></div>
-<!--THEME-->
+<div id="loading"><h2>洛洛历险记机战王</h2><p id="loadText">正在准备出战机甲…</p></div>
+<audio id="theme" loop preload="none" src="data:audio/mpeg;base64,THEME"></audio>
 <script>window.onerror=function(m){document.querySelector('#loading').hidden=false;document.querySelector('#loadText').textContent='启动时遇到问题，请用新版 Chrome 或 Edge 打开，确认浏览器已启用图形加速。 '+m}</script>
 <script>/*GAME*/</script></body></html>

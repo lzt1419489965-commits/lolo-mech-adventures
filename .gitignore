@@ -30,3 +30,9 @@ Thumbs.db
 *.wav
 *.mov
 *.zip
+
+/洛洛历险记机战王.html
+/checks/combat-test.html
+/src/story-media.json*
+/checks/*.png
+/checks/*.jpg
